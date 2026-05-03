@@ -1,26 +1,191 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-italic: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-display);
+
+  --color-espresso: var(--espresso);
+  --color-crema: var(--crema);
+  --color-terracotta: var(--terracotta);
+  --color-oliva: var(--oliva);
+  --color-gold: var(--gold);
+  --color-bianco: var(--bianco);
+  --color-nero: var(--nero);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand palette — Caffè Karlino */
+  --espresso: oklch(0.22 0.04 40);
+  --crema: oklch(0.94 0.02 75);
+  --terracotta: oklch(0.6 0.15 35);
+  --oliva: oklch(0.55 0.08 115);
+  --gold: oklch(0.75 0.1 80);
+  --bianco: oklch(0.97 0.005 80);
+  --nero: oklch(0.18 0.01 40);
+
+  /* shadcn tokens mapped to brand */
+  --background: var(--crema);
+  --foreground: var(--nero);
+  --card: var(--bianco);
+  --card-foreground: var(--nero);
+  --popover: var(--bianco);
+  --popover-foreground: var(--nero);
+  --primary: var(--espresso);
+  --primary-foreground: var(--crema);
+  --secondary: oklch(0.9 0.02 75);
+  --secondary-foreground: var(--espresso);
+  --muted: oklch(0.92 0.015 75);
+  --muted-foreground: oklch(0.45 0.02 40);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--bianco);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.85 0.015 75);
+  --input: oklch(0.88 0.015 75);
+  --ring: var(--terracotta);
+  --chart-1: var(--terracotta);
+  --chart-2: var(--oliva);
+  --chart-3: var(--gold);
+  --chart-4: var(--espresso);
+  --chart-5: var(--nero);
+  --radius: 0.5rem;
+  --sidebar: var(--bianco);
+  --sidebar-foreground: var(--nero);
+  --sidebar-primary: var(--espresso);
+  --sidebar-primary-foreground: var(--crema);
+  --sidebar-accent: var(--terracotta);
+  --sidebar-accent-foreground: var(--bianco);
+  --sidebar-border: oklch(0.85 0.015 75);
+  --sidebar-ring: var(--terracotta);
+}
+
+.dark {
+  --background: var(--nero);
+  --foreground: var(--crema);
+  --card: oklch(0.22 0.015 40);
+  --card-foreground: var(--crema);
+  --popover: oklch(0.22 0.015 40);
+  --popover-foreground: var(--crema);
+  --primary: var(--crema);
+  --primary-foreground: var(--nero);
+  --secondary: oklch(0.28 0.015 40);
+  --secondary-foreground: var(--crema);
+  --muted: oklch(0.28 0.015 40);
+  --muted-foreground: oklch(0.7 0.015 75);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--bianco);
+  --destructive: oklch(0.65 0.2 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--terracotta);
+  --chart-1: var(--terracotta);
+  --chart-2: var(--oliva);
+  --chart-3: var(--gold);
+  --chart-4: var(--crema);
+  --chart-5: var(--bianco);
+  --sidebar: oklch(0.22 0.015 40);
+  --sidebar-foreground: var(--crema);
+  --sidebar-primary: var(--terracotta);
+  --sidebar-primary-foreground: var(--bianco);
+  --sidebar-accent: oklch(0.28 0.015 40);
+  --sidebar-accent-foreground: var(--crema);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--terracotta);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--terracotta);
+    color: var(--bianco);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-italic-display {
+    font-family: var(--font-italic);
+    font-style: italic;
+  }
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0 0.07  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

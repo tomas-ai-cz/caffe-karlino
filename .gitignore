@@ -39,3 +39,35 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# database (lokální SQLite)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# secrets & credentials
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials.json
+service-account*.json
+*-credentials*.json
+*.envrc
+
+# editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# logs
+*.log
+logs/
